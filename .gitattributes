@@ -1,0 +1,4 @@
+# The vendored schema is checked against a pinned SHA-256: keep its bytes as committed.
+src/crm_semantic_model/vendor/*.json -text
+# So is the license text.
+LICENSE -text

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]  # reads an SPDX license expression (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crm-semantic-model"
+dynamic = ["version"]
+description = "Convert a HubSpot portal's structure into an Apache Ossie semantic model, without reading any record."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.26,<5"]  # CI tests 4.26.0 exactly
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+
+[project.scripts]
+crm-semantic-model = "crm_semantic_model.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "crm_semantic_model.__version__"}
+
+[tool.setuptools.package-data]
+crm_semantic_model = ["vendor/*.json", "vendor/*.md"]
