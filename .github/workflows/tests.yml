@@ -17,8 +17,10 @@ jobs:
         # The oldest and the newest jsonschema that pyproject.toml accepts.
         jsonschema: ['==4.26.0', '>=4.26,<5']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # v7 of both actions targets Node 24; checkout@v4 and setup-python@v5 target Node 20, now deprecated.
+      # Both tags checked with git ls-remote on 2026-12-21.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Install
